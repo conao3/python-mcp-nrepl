@@ -1,4 +1,12 @@
-# mcp-nrepl
+<p align="center"><img src="docs/assets/banner.png" alt="mcp-nrepl: Lets AI assistants evaluate Clojure code in running nREPL servers" width="880"></p>
+
+<p align="center"><strong>Lets AI assistants evaluate Clojure code in running nREPL servers</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-mcp-nrepl" alt="License"></a> <a href="https://github.com/conao3/python-mcp-nrepl/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-mcp-nrepl?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
+
+<h1>mcp-nrepl</h1>
 
 An MCP (Model Context Protocol) server that connects to nREPL servers, enabling AI assistants like Claude to evaluate Clojure code interactively.
 

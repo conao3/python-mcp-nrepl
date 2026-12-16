@@ -5,7 +5,7 @@
 groups = ["default"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.0"
-content_hash = "sha256:245fc91204403fd1544a77e711b7ef4711712e2c7a23e749048f57c6c566d815"
+content_hash = "sha256:43184f3e399c486c567dfc7f82991a9621c70e9145872eaae46e67ed8bf718fb"
 
 [[metadata.targets]]
 requires_python = ">=3.13"
@@ -410,15 +410,6 @@ groups = ["default"]
 files = [
     {file = "mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"},
     {file = "mdurl-0.1.2.tar.gz", hash = "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"},
-]
-
-[[package]]
-name = "nrepl-python-client"
-version = "0.0.3"
-summary = "A Python client for the nREPL Clojure networked-REPL server."
-groups = ["default"]
-files = [
-    {file = "nrepl-python-client-0.0.3.tar.gz", hash = "sha256:2e460e9b039f624478c26655a48f8d9e38a72c9a5396eb7c8de875bd75d25b79"},
 ]
 
 [[package]]

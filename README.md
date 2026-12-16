@@ -16,8 +16,9 @@ This server provides a bridge between MCP-compatible clients and nREPL, the stan
 
 ## Features
 
-- Connect to any nREPL server by host and port
-- Evaluate Clojure code and return results
+- Connect to an nREPL server over TCP using a hostname, IPv4, or IPv6 address
+- Return all evaluation responses, including printed output and error details
+- Optionally choose an existing namespace and a request timeout
 - Seamless integration with Claude Desktop and other MCP clients
 
 ## Requirements
@@ -30,7 +31,8 @@ This server provides a bridge between MCP-compatible clients and nREPL, the stan
 
 ```bash
 pdm install
-ln -s $(pdm run which mcp-nrepl) ~/.local/bin/
+mkdir -p "$HOME/.local/bin"
+ln -s "$(pdm run which mcp-nrepl)" "$HOME/.local/bin/mcp-nrepl"
 ```
 
 If `~/.local/bin` is not in your PATH, add the following to your shell configuration:
@@ -59,19 +61,49 @@ Add the following to your `claude_desktop_config.json`:
 
 Once configured, the MCP server provides an `action_nrepl` tool that accepts:
 
-- `host`: The nREPL server hostname
-- `port`: The nREPL server port
-- `code`: The Clojure code to evaluate
+- `host`: Hostname or IP address, without a scheme or port. IPv6 addresses can
+  be bare (`::1`) or bracketed (`[::1]`).
+- `port`: nREPL server port, from 1 to 65535.
+- `code`: Clojure code to evaluate.
+- `ns` (optional): Existing Clojure namespace in which to evaluate the code.
+  When omitted, the nREPL server chooses the namespace as before.
+- `timeout_seconds` (optional): Socket I/O deadline for the exchange, 30
+  seconds by default. Set it to a number greater than zero and at most 3600.
+  Operating-system hostname resolution can take longer than this deadline.
 
-The tool connects to the specified nREPL server, evaluates the code, and returns the result.
+For example, the following arguments evaluate a form in an existing namespace
+on a local development server:
+
+```json
+{"host":"127.0.0.1","port":7888,"code":"(+ 1 2)","ns":"user"}
+```
+
+The tool returns a JSON string containing the response dictionaries in wire
+order, including the terminal `done` status. Values and output can arrive in
+separate dictionaries. For example, a standard response might contain
+`[{"value":"3","ns":"user"},{"status":["done"]}]`. Clojure evaluation errors
+are returned in the server's response dictionaries, not reported as connection
+errors. Missing completion, malformed responses, timeouts, and responses
+exceeding 4 MiB or 4096 frames are reported as MCP tool errors.
+
+Use the bridge only with an nREPL endpoint you control or are authorized to
+use. It can evaluate code with the REPL process's permissions, and this bridge
+does not add authentication or encryption. Prefer a trusted local endpoint.
+Each call uses a dedicated connection and closes it on completion or error;
+closing the connection on timeout does not guarantee that the running
+evaluation stopped.
 
 ## Development
 
-Run the server in development mode:
-
 ```bash
-pdm run mcp-nrepl
+pdm install
+pdm run python -m unittest discover -s tests -v
 ```
+
+Tests use synthetic bencode messages and loopback TCP fixtures. They do not
+start a Clojure process or contact an external service. The suite also runs the
+installed `mcp-nrepl` command over MCP stdio. To start the server directly,
+run `pdm run mcp-nrepl`.
 
 ### NixOS Users
 

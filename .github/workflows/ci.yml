@@ -1,0 +1,33 @@
+name: CI
+
+'on':
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PDM_CHECK_UPDATE: 'false'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15'
+      - name: Install PDM
+        run: pipx install pdm==2.27.0
+      - name: Install dependencies
+        run: pdm install --check
+      - name: Run unit tests
+        run: pdm run python -m unittest discover -s tests -v

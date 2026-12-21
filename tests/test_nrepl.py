@@ -227,27 +227,27 @@ class EntryPointTests(unittest.TestCase):
             connection.sendall(b"d5:value3:nile" + DONE)
             self.assertEqual(connection.recv(1), b"")
 
-        with peer(serve) as port:
-            async with Client(
-                StdioServerParameters(command=command), read_timeout_seconds=5
-            ) as client:
-                tools = (await client.list_tools()).tools
-                self.assertEqual([tool.name for tool in tools], ["action_nrepl"])
-                schema = tools[0].input_schema
-                self.assertEqual(set(schema["required"]), {"code", "host", "port"})
-                self.assertIn("ns", schema["properties"])
-                self.assertIn("timeout_seconds", schema["properties"])
+        async with Client(
+            StdioServerParameters(command=command), read_timeout_seconds=5
+        ) as client:
+            tools = (await client.list_tools()).tools
+            self.assertEqual([tool.name for tool in tools], ["action_nrepl"])
+            schema = tools[0].input_schema
+            self.assertEqual(set(schema["required"]), {"code", "host", "port"})
+            self.assertIn("ns", schema["properties"])
+            self.assertIn("timeout_seconds", schema["properties"])
+            with peer(serve) as port:
                 result = await client.call_tool(
                     "action_nrepl", {"host": "127.0.0.1", "port": port, "code": "nil"}
                 )
-                self.assertFalse(result.is_error, result.content)
-                text = result.structured_content["result"]
-                self.assertEqual(
-                    json.loads(text), [{"value": "nil"}, {"status": ["done"]}]
-                )
-                self.assertEqual(result.content[0].text, text)
-                invalid = await client.call_tool(
-                    "action_nrepl", {"host": "127.0.0.1", "port": 0, "code": "nil"}
-                )
-                self.assertTrue(invalid.is_error)
-                self.assertIn("port must be an integer", invalid.content[0].text)
+            self.assertFalse(result.is_error, result.content)
+            text = result.structured_content["result"]
+            self.assertEqual(
+                json.loads(text), [{"value": "nil"}, {"status": ["done"]}]
+            )
+            self.assertEqual(result.content[0].text, text)
+            invalid = await client.call_tool(
+                "action_nrepl", {"host": "127.0.0.1", "port": 0, "code": "nil"}
+            )
+            self.assertTrue(invalid.is_error)
+            self.assertIn("port must be an integer", invalid.content[0].text)

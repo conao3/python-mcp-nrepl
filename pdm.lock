@@ -5,7 +5,7 @@
 groups = ["default"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.0"
-content_hash = "sha256:43184f3e399c486c567dfc7f82991a9621c70e9145872eaae46e67ed8bf718fb"
+content_hash = "sha256:27466a077e400163bcc5cd346cfcd6bc15b561d80bed2e52c0a86f6dd7b5e43a"
 
 [[metadata.targets]]
 requires_python = ">=3.13"
@@ -342,8 +342,8 @@ files = [
 
 [[package]]
 name = "mcp"
-version = "2.3.0"
-requires_python = ">=3.10"
+version = "2.4.0"
+requires_python = ">=3.11"
 summary = "Model Context Protocol SDK"
 groups = ["default"]
 dependencies = [
@@ -351,12 +351,14 @@ dependencies = [
     "anyio>=4.9; python_version < \"3.14\"",
     "httpx2>=2.10.0",
     "jsonschema>=4.20.0",
-    "mcp-types==2.3.0",
+    "mcp-types==2.4.0",
     "opentelemetry-api>=1.28.0",
-    "pydantic>=2.12.0",
+    "pydantic>=2.12.0; python_version < \"3.15\"",
+    "pydantic>=2.14.0; python_version >= \"3.15\"",
     "pyjwt[crypto]>=2.10.1",
     "python-multipart>=0.0.9",
-    "pywin32>=311; sys_platform == \"win32\"",
+    "pywin32>=311; sys_platform == \"win32\" and python_version < \"3.15\"",
+    "pywin32>=312; sys_platform == \"win32\" and python_version >= \"3.15\"",
     "sse-starlette>=3.0.0",
     "starlette>=0.27; python_version < \"3.14\"",
     "starlette>=0.48.0; python_version >= \"3.14\"",
@@ -365,40 +367,41 @@ dependencies = [
     "uvicorn>=0.31.1; sys_platform != \"emscripten\"",
 ]
 files = [
-    {file = "mcp-2.3.0-py3-none-any.whl", hash = "sha256:dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"},
-    {file = "mcp-2.3.0.tar.gz", hash = "sha256:8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"},
+    {file = "mcp-2.4.0-py3-none-any.whl", hash = "sha256:17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875"},
+    {file = "mcp-2.4.0.tar.gz", hash = "sha256:d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"},
 ]
 
 [[package]]
 name = "mcp-types"
-version = "2.3.0"
-requires_python = ">=3.10"
+version = "2.4.0"
+requires_python = ">=3.11"
 summary = "Model Context Protocol wire types"
 groups = ["default"]
 dependencies = [
-    "pydantic>=2.12.0",
+    "pydantic>=2.12.0; python_version < \"3.15\"",
+    "pydantic>=2.14.0; python_version >= \"3.15\"",
     "typing-extensions>=4.13.0",
 ]
 files = [
-    {file = "mcp_types-2.3.0-py3-none-any.whl", hash = "sha256:968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d"},
-    {file = "mcp_types-2.3.0.tar.gz", hash = "sha256:d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362"},
+    {file = "mcp_types-2.4.0-py3-none-any.whl", hash = "sha256:d1506a9032d6f94fb3b7adaf00cd63315e7c73e7c19a43bbb1f22634daf48c7d"},
+    {file = "mcp_types-2.4.0.tar.gz", hash = "sha256:e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53"},
 ]
 
 [[package]]
 name = "mcp"
-version = "2.3.0"
+version = "2.4.0"
 extras = ["cli"]
-requires_python = ">=3.10"
+requires_python = ">=3.11"
 summary = "Model Context Protocol SDK"
 groups = ["default"]
 dependencies = [
-    "mcp==2.3.0",
+    "mcp==2.4.0",
     "python-dotenv>=1.0.0",
     "typer>=0.16.0",
 ]
 files = [
-    {file = "mcp-2.3.0-py3-none-any.whl", hash = "sha256:dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"},
-    {file = "mcp-2.3.0.tar.gz", hash = "sha256:8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"},
+    {file = "mcp-2.4.0-py3-none-any.whl", hash = "sha256:17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875"},
+    {file = "mcp-2.4.0.tar.gz", hash = "sha256:d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"},
 ]
 
 [[package]]

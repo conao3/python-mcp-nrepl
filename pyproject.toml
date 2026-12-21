@@ -17,3 +17,7 @@ license-files = ["LICENSE"]
 
 [project.scripts]
 mcp-nrepl = "mcp_nrepl.main:main"
+
+[project.urls]
+Homepage = "https://github.com/conao3/python-mcp-nrepl"
+Repository = "https://github.com/conao3/python-mcp-nrepl"

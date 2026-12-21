@@ -24,22 +24,21 @@ This server provides a bridge between MCP-compatible clients and nREPL, the stan
 ## Requirements
 
 - Python 3.13 or higher
-- PDM (Python package manager)
-- A running nREPL server to connect to
+- A running nREPL server
 
 ## Installation
 
-```bash
-pdm install
-mkdir -p "$HOME/.local/bin"
-ln -s "$(pdm run which mcp-nrepl)" "$HOME/.local/bin/mcp-nrepl"
+Run the server directly from PyPI with `uvx mcp-nrepl`.
+
+For a persistent installation, choose one of these commands:
+
+```sh
+uv tool install mcp-nrepl
+# Or use pip in a virtual environment
+pip install mcp-nrepl
 ```
 
-If `~/.local/bin` is not in your PATH, add the following to your shell configuration:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-```
+Find the launcher with `command -v mcp-nrepl` on Unix or `where.exe mcp-nrepl` on Windows.
 
 ## Configuration
 
@@ -95,8 +94,9 @@ evaluation stopped.
 
 ## Development
 
+For development from a checkout, install [PDM](https://pdm-project.org/) and run `pdm install`.
+
 ```bash
-pdm install
 pdm run python -m unittest discover -s tests -v
 ```
 
@@ -114,6 +114,18 @@ pdm config venv.backend venv
 ```
 
 See [NixOS/nixpkgs#225730](https://github.com/NixOS/nixpkgs/issues/225730) for more details.
+
+## Release
+
+Register `conao3/python-mcp-nrepl` and `release.yml` as a trusted publisher on PyPI with the `pypi` environment.
+From the repository root, run:
+
+```sh
+gh workflow run release.yml --ref master -f version_bump=patch
+```
+
+Choose `patch`, `minor`, or `major`. The workflow verifies the package, pushes the
+version commit and tag together, publishes to PyPI via OIDC, and creates a GitHub Release.
 
 ## License
 

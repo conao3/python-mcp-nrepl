@@ -24,6 +24,11 @@ def _normalize_host(host: str) -> str:
             raise ToolError(
                 "host must be a hostname or IP address without a port"
             ) from None
+    try:
+        # socket.getaddrinfo applies this codec and raises UnicodeError, not OSError.
+        address.encode("idna")
+    except UnicodeError:
+        raise ToolError("host must be a valid hostname or IP address") from None
     return address
 
 

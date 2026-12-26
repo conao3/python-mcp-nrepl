@@ -62,7 +62,6 @@ class DecoderTests(unittest.TestCase):
     def test_malformed_frames(self):
         for message in (
             b"4:done",
-            b"d1:ai-e e",
             b"dli1ee0:e",
             b"d1:a0:1:a0:e",
             b"d1:a1:\xffe",
@@ -74,6 +73,19 @@ class DecoderTests(unittest.TestCase):
                 self.assertRaises(transport.ProtocolError),
             ):
                 transport._Decoder(io.BytesIO(message), 512).frame()
+
+    def test_missing_integer(self):
+        message = b"d1:ai-ee"
+        with self.assertRaisesRegex(transport.ProtocolError, "Missing bencode number"):
+            transport._Decoder(io.BytesIO(message), len(message)).frame()
+
+    def test_noncanonical_integers(self):
+        for message in (b"d1:ai-0ee", b"d1:ai03ee", b"d1:ai-03ee"):
+            with (
+                self.subTest(message=message),
+                self.assertRaisesRegex(transport.ProtocolError, "Noncanonical"),
+            ):
+                transport._Decoder(io.BytesIO(message), len(message)).frame()
 
     def test_excessive_nesting(self):
         message = b"d1:a" + b"l" * 40 + b"i0e" + b"e" * 41

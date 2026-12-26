@@ -15,15 +15,14 @@ class ProtocolError(Exception):
 
 
 def _encode_request(fields: dict[str, str]) -> bytes:
-    def string(value: str) -> bytes:
-        data = value.encode("utf-8")
-        return str(len(data)).encode("ascii") + b":" + data
-
-    return (
-        b"d"
-        + b"".join(string(key) + string(fields[key]) for key in sorted(fields))
-        + b"e"
-    )
+    # Join once to avoid repeatedly copying a large code string.
+    parts = [b"d"]
+    for key in sorted(fields):
+        for value in (key, fields[key]):
+            data = value.encode("utf-8")
+            parts.extend((str(len(data)).encode("ascii"), b":", data))
+    parts.append(b"e")
+    return b"".join(parts)
 
 
 class _Decoder:
@@ -51,6 +50,8 @@ class _Decoder:
             token = self._read(1)
         if not digits:
             raise ProtocolError("Missing bencode number in nREPL response")
+        if signed and digits.startswith(b"0") and (negative or len(digits) > 1):
+            raise ProtocolError("Noncanonical bencode integer in nREPL response")
         return (-1 if negative else 1) * int(digits)
 
     def _value(self, token: bytes, depth: int):

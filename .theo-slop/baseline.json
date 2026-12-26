@@ -1,0 +1,72 @@
+{
+  "base": "9b2b7bfdd94c79b985ffac5fedb1c9b2f0490320",
+  "environment": "Codex Cloud Linux x86_64, CPython 3.14.10, uv 0.13.9, editable install, mcp 2.4.1",
+  "command": "python -m unittest discover -s tests -v",
+  "measurement": "Fresh process per run, perf_counter_ns around subprocess.run including stdio child and teardown",
+  "runs": [
+    {
+      "wall_ns": 5557312409,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 2896611874,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 3681629785,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 4120399079,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 4617432342,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 3770416998,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 4163466610,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 4170306846,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 4328653245,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    },
+    {
+      "wall_ns": 3907209521,
+      "exit": 0,
+      "tests": 14,
+      "status": "OK"
+    }
+  ],
+  "median_wall_ns": 4141932844.5,
+  "min_wall_ns": 2896611874,
+  "max_wall_ns": 5557312409,
+  "failed_runs": 0
+}

@@ -1,0 +1,18 @@
+Base 9b2b7bfdd94c79b985ffac5fedb1c9b2f0490320
+Python >=3.13
+
+Console script mcp-nrepl -> mcp_nrepl.main:main
+Module python -m mcp_nrepl.main
+mcp_nrepl.main.app = MCPServer("mcp-nrepl")
+mcp_nrepl.main.main() -> None
+mcp_nrepl.main.action_nrepl(host: str, port: int, code: str, ns: str | None = None, timeout_seconds: float = 30) -> str
+mcp_nrepl.transport.ProtocolError(Exception)
+mcp_nrepl.transport.evaluate(host: str, port: int, code: str, ns: str | None, timeout_seconds: float)
+
+MCP stdio tool action_nrepl
+Required host (hostname or IP), port (1..65535), code (Clojure string)
+Optional ns (nonblank if supplied), timeout_seconds (0, 3600]
+Result JSON text containing ordered frames through done, including evaluation errors.
+MCP structured result key "result" mirrors text content.
+Transport returns a list of dictionaries. Limits are 4194304 bytes and 4096 frames.
+ToolError covers argument validation, timeout, communication and protocol errors.
